@@ -33,9 +33,11 @@ macro( create_git_version_header _git_src_path )
         set( ENV{LC_ALL} C )
 
         # Use `git describe --dirty` to create the KiCad version string.
+        # Only KiCad's own tags (9.0.1) are a version: this fork's release tags
+        # (v2026.11) have no patch number, and the configuration stops on them.
         execute_process(
             COMMAND
-            ${GIT_EXECUTABLE} describe --dirty
+            ${GIT_EXECUTABLE} describe --dirty --match "[0-9]*"
             WORKING_DIRECTORY ${_git_src_path}
             OUTPUT_VARIABLE _git_DESCRIBE
             ERROR_VARIABLE _git_describe_error
